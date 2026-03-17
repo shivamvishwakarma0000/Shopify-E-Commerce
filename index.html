@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SHOPIFY — Luxury Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary: #0D0D0D;
+    --secondary: #F5F1EC;
+    --accent: #B8966E;
+    --white: #FFFFFF;
+    --light-gray: #E8E4DE;
+    --text-muted: #7A7368;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'Montserrat', sans-serif;
+  }
+  body { font-family: var(--font-sans); background: var(--secondary); color: var(--primary); overflow-x: hidden; }
+
+  /* ANNOUNCEMENT BAR */
+  .announcement {
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 10px;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--light-gray);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+    height: 80px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-left { display: flex; gap: 32px; }
+  .nav-left a, .nav-right a {
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--primary);
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-left a:hover, .nav-right a:hover { color: var(--accent); }
+  .logo {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--primary);
+    text-decoration: none;
+  }
+  .nav-right { display: flex; gap: 24px; align-items: center; }
+  .nav-icon { font-size: 14px; cursor: pointer; transition: color 0.2s; }
+  .nav-icon:hover { color: var(--accent); }
+  .cart-badge {
+    background: var(--accent);
+    color: var(--white);
+    border-radius: 50%;
+    width: 16px; height: 16px;
+    font-size: 9px;
+    display: flex; align-items: center; justify-content: center;
+    margin-left: -8px; margin-top: -12px;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 92vh;
+    min-height: 600px;
+    background: var(--primary);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a1612 0%, #0d0d0d 50%, #2a1f14 100%);
+  }
+  .hero-texture {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(184,150,110,0.03) 40px, rgba(184,150,110,0.03) 41px);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 80px 80px;
+    max-width: 680px;
+    animation: fadeUp 1.2s ease forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 400;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 28px;
+    letter-spacing: 2px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+    line-height: 1.8;
+    margin-bottom: 44px;
+    max-width: 420px;
+    font-weight: 300;
+  }
+  .hero-ctas { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    padding: 16px 40px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    transition: background 0.3s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #9a7a58; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 15px 36px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    transition: border-color 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-decor {
+    position: absolute;
+    right: 80px; top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.08;
+    font-family: var(--font-serif);
+    font-size: 220px;
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: -10px;
+    user-select: none;
+    line-height: 1;
+    animation: fadeUp 1.6s ease forwards;
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px; right: 80px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    z-index: 3;
+  }
+  .hero-scroll span { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+  .scroll-line { width: 1px; height: 50px; background: rgba(255,255,255,0.2); position: relative; overflow: hidden; }
+  .scroll-line::after {
+    content: '';
+    position: absolute; top: -100%; left: 0;
+    width: 100%; height: 100%;
+    background: var(--accent);
+    animation: scrollAnim 1.8s ease infinite;
+  }
+  @keyframes scrollAnim { to { top: 100%; } }
+
+  /* MARQUEE */
+  .marquee-section {
+    background: var(--accent);
+    padding: 16px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 18s linear infinite;
+  }
+  .marquee-track span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--white);
+    font-weight: 400;
+    padding: 0 32px;
+  }
+  .marquee-track .dot { color: rgba(255,255,255,0.5); padding: 0 8px; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTION LAYOUT */
+  section { padding: 100px 80px; }
+  .section-header { margin-bottom: 60px; }
+  .section-tag {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 400;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--primary);
+  }
+  .section-title em { font-style: italic; }
+
+  /* COLLECTIONS */
+  .collections { background: var(--white); }
+  .collections-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 440px 260px;
+    gap: 3px;
+  }
+  .collection-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--primary);
+  }
+  .collection-card:first-child { grid-row: span 2; }
+  .collection-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .collection-card:hover .collection-bg { transform: scale(1.04); }
+  .bg-women { background: linear-gradient(160deg, #1a1410 0%, #3d2b1f 60%, #1a0e08 100%); }
+  .bg-men { background: linear-gradient(160deg, #141414 0%, #2a2a2a 100%); }
+  .bg-access { background: linear-gradient(160deg, #0e1418 0%, #1f3040 100%); }
+  .bg-new { background: linear-gradient(160deg, #140e0a 0%, #3d2010 100%); }
+  .bg-sale { background: linear-gradient(160deg, #0a0e0e 0%, #102020 100%); }
+  .collection-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 50%);
+  }
+  .collection-info {
+    position: absolute;
+    bottom: 32px; left: 32px; right: 32px;
+    z-index: 2;
+  }
+  .collection-info .label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 6px;
+    display: block;
+    font-weight: 400;
+  }
+  .collection-info h3 {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .collection-card:first-child .collection-info h3 { font-size: 48px; }
+  .collection-link {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 400;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: gap 0.2s;
+  }
+  .collection-link:hover { gap: 14px; }
+  .arrow { font-size: 14px; }
+
+  /* GRID PATTERNS */
+  .bg-women::after, .bg-men::after, .bg-access::after, .bg-new::after, .bg-sale::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(255,255,255,0.015) 30px, rgba(255,255,255,0.015) 31px);
+  }
+
+  /* BEST SELLERS */
+  .bestsellers { background: var(--secondary); }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
+  .product-card { cursor: pointer; }
+  .product-image {
+    position: relative;
+    aspect-ratio: 3/4;
+    background: var(--light-gray);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .product-img-bg {
+    width: 100%; height: 100%;
+    transition: transform 0.5s ease;
+  }
+  .product-card:hover .product-img-bg { transform: scale(1.05); }
+  .product-badge {
+    position: absolute;
+    top: 16px; left: 16px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    font-weight: 400;
+  }
+  .product-badge.new { background: var(--accent); }
+  .product-actions {
+    position: absolute;
+    bottom: -50px; left: 0; right: 0;
+    background: var(--primary);
+    padding: 14px;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    font-weight: 400;
+    transition: bottom 0.3s ease;
+    cursor: pointer;
+  }
+  .product-card:hover .product-actions { bottom: 0; }
+  .product-wishlist {
+    position: absolute; top: 16px; right: 16px;
+    width: 32px; height: 32px;
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .product-card:hover .product-wishlist { opacity: 1; }
+  .product-name {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--primary);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .product-category {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .product-pricing { display: flex; align-items: center; gap: 10px; }
+  .product-price {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--primary);
+  }
+  .product-original {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+  }
+
+  /* PRODUCT IMAGES */
+  .prod-img-1 { background: linear-gradient(160deg, #c9b8a4 0%, #9e8a76 100%); }
+  .prod-img-2 { background: linear-gradient(160deg, #2a2a2a 0%, #1a1a1a 100%); }
+  .prod-img-3 { background: linear-gradient(160deg, #d4c5b4 0%, #b0a091 100%); }
+  .prod-img-4 { background: linear-gradient(160deg, #1c2833 0%, #0d1b2a 100%); }
+  .prod-img-1::after, .prod-img-2::after, .prod-img-3::after, .prod-img-4::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(90deg, transparent, transparent 18px, rgba(255,255,255,0.04) 18px, rgba(255,255,255,0.04) 19px);
+  }
+
+  /* TRUST STRIP */
+  .trust { background: var(--primary); padding: 60px 80px; }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    text-align: center;
+  }
+  .trust-icon {
+    font-size: 24px;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .trust-title {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--white);
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+  .trust-desc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+    line-height: 1.7;
+    letter-spacing: 0.5px;
+  }
+
+  /* NEWSLETTER */
+  .newsletter { background: var(--light-gray); text-align: center; }
+  .newsletter .section-header { margin-bottom: 40px; }
+  .newsletter-form { display: flex; gap: 0; max-width: 480px; margin: 0 auto; }
+  .newsletter-form input {
+    flex: 1;
+    border: 1px solid var(--primary);
+    border-right: none;
+    padding: 14px 20px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 1px;
+    background: var(--white);
+    color: var(--primary);
+    outline: none;
+  }
+  .newsletter-form input::placeholder { color: var(--text-muted); }
+  .newsletter-form button {
+    background: var(--primary);
+    color: var(--white);
+    border: 1px solid var(--primary);
+    padding: 14px 28px;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 400;
+    transition: background 0.2s;
+  }
+  .newsletter-form button:hover { background: var(--accent); border-color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    background: var(--primary);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 80px 80px 40px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand .logo-footer {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: 6px;
+    display: block;
+    margin-bottom: 20px;
+    text-decoration: none;
+  }
+  .footer-brand p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 280px;
+  }
+  .footer-col h4 {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--white);
+    font-weight: 400;
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--accent); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+  .payment-icons { display: flex; gap: 8px; }
+  .pay-icon {
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.5);
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 5px 10px;
+    font-weight: 400;
+    border-radius: 3px;
+  }
+
+  /* PASSWORD BANNER */
+  
+  
+  .password-banner span { font-size: 11px; letter-spacing: 1px; color: var(--accent); font-weight: 500; }
+  .password-banner p { font-size: 12px; color: var(--text-muted); font-weight: 300; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    section { padding: 60px 24px; }
+    header { padding: 0 24px; }
+    .hero-content { padding: 60px 24px; }
+    .hero-decor { display: none; }
+    .collections-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .collection-card:first-child { grid-row: auto; grid-column: span 2; height: 340px; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .trust-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .password-banner { margin: 24px 24px 0; }
+    .trust { padding: 60px 24px; }
+    footer { padding: 60px 24px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement">
+  Free worldwide shipping on orders over $300 &nbsp;·&nbsp; New arrivals: Spring / Summer 2025
+</div>
+
+<!-- HEADER -->
+<header>
+  <nav class="nav-left">
+    <a href="#">Women</a>
+    <a href="#">Men</a>
+    <a href="#">Collections</a>
+    <a href="#">New In</a>
+  </nav>
+  <a href="#" class="logo">Shopify</a>
+  <div class="nav-right">
+    <a href="#">Search</a>
+    <a href="#">Account</a>
+    <a href="#" style="display:flex;align-items:flex-start;">
+      Bag
+      <span class="cart-badge">2</span>
+    </a>
+  </div>
+</header>
+
+<!-- STORE PASSWORD NOTICE -->
+<div class="password-banner">
+  
+ 
+</div>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-decor">S</div>
+  <div class="hero-content">
+    <span class="hero-tag">New Collection — SS 2025</span>
+    <h1>Where <em>Luxury</em><br>Meets Grace</h1>
+    <p>Discover our curated edit of investment pieces. Timeless silhouettes crafted from the finest materials, designed for the modern connoisseur.</p>
+    <div class="hero-ctas">
+      <a href="#" class="btn-primary">Explore Collection</a>
+      <a href="#" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span>New Arrivals</span><span class="dot">◆</span>
+    <span>Luxury Essentials</span><span class="dot">◆</span>
+    <span>Timeless Design</span><span class="dot">◆</span>
+    <span>Crafted to Perfection</span><span class="dot">◆</span>
+    <span>Free Returns</span><span class="dot">◆</span>
+    <span>Worldwide Shipping</span><span class="dot">◆</span>
+    <span>New Arrivals</span><span class="dot">◆</span>
+    <span>Luxury Essentials</span><span class="dot">◆</span>
+    <span>Timeless Design</span><span class="dot">◆</span>
+    <span>Crafted to Perfection</span><span class="dot">◆</span>
+    <span>Free Returns</span><span class="dot">◆</span>
+    <span>Worldwide Shipping</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- FEATURED COLLECTIONS -->
+<section class="collections">
+  <div class="section-header">
+    <span class="section-tag">Curated Edits</span>
+    <h2 class="section-title">Shop by <em>Collection</em></h2>
+  </div>
+  <div class="collections-grid">
+    <div class="collection-card">
+      <div class="collection-bg bg-women"></div>
+      <div class="collection-overlay"></div>
+      <div class="collection-info">
+        <span class="label">Collection 01</span>
+        <h3>Women's<br>Atelier</h3>
+        <span class="collection-link">Discover <span class="arrow">→</span></span>
+      </div>
+    </div>
+    <div class="collection-card">
+      <div class="collection-bg bg-men"></div>
+      <div class="collection-overlay"></div>
+      <div class="collection-info">
+        <span class="label">Collection 02</span>
+        <h3>Men's<br>Edit</h3>
+        <span class="collection-link">Discover <span class="arrow">→</span></span>
+      </div>
+    </div>
+    <div class="collection-card">
+      <div class="collection-bg bg-access"></div>
+      <div class="collection-overlay"></div>
+      <div class="collection-info">
+        <span class="label">Collection 03</span>
+        <h3>Accessories</h3>
+        <span class="collection-link">Discover <span class="arrow">→</span></span>
+      </div>
+    </div>
+    <div class="collection-card">
+      <div class="collection-bg bg-new"></div>
+      <div class="collection-overlay"></div>
+      <div class="collection-info">
+        <span class="label">Just Landed</span>
+        <h3>New In</h3>
+        <span class="collection-link">Discover <span class="arrow">→</span></span>
+      </div>
+    </div>
+    <div class="collection-card">
+      <div class="collection-bg bg-sale"></div>
+      <div class="collection-overlay"></div>
+      <div class="collection-info">
+        <span class="label">Limited Offer</span>
+        <h3>Sale</h3>
+        <span class="collection-link">Discover <span class="arrow">→</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEST SELLERS -->
+<section class="bestsellers">
+  <div class="section-header" style="display:flex;align-items:flex-end;justify-content:space-between;">
+    <div>
+      <span class="section-tag">Most Loved</span>
+      <h2 class="section-title">Best <em>Sellers</em></h2>
+    </div>
+    <a href="#" class="btn-primary" style="margin-bottom:6px;">View All</a>
+  </div>
+  <div class="products-grid">
+
+    <!-- Product 1 -->
+    <div class="product-card">
+      <div class="product-image">
+        <div class="product-img-bg prod-img-1" style="position:absolute;inset:0;"></div>
+        <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 200 266" fill="none">
+          <rect x="60" y="40" width="80" height="110" rx="2" fill="rgba(255,255,255,0.08)"/>
+          <rect x="70" y="50" width="60" height="5" rx="1" fill="rgba(255,255,255,0.15)"/>
+          <rect x="75" y="60" width="50" height="80" rx="1" fill="rgba(255,255,255,0.06)"/>
+          <rect x="55" y="155" width="90" height="80" rx="1" fill="rgba(255,255,255,0.06)"/>
+          <rect x="65" y="165" width="70" height="3" rx="1" fill="rgba(255,255,255,0.1)"/>
+        </svg>
+        <span class="product-badge new">New</span>
+        <div class="product-wishlist">♡</div>
+        <div class="product-actions">Add to Bag</div>
+      </div>
+      <p class="product-category">Outerwear</p>
+      <h3 class="product-name">Cashmere Wrap Coat</h3>
+      <div class="product-pricing">
+        <span class="product-price">$1,240</span>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <div class="product-image">
+        <div class="product-img-bg prod-img-2" style="position:absolute;inset:0;"></div>
+        <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 200 266" fill="none">
+          <rect x="55" y="30" width="90" height="130" rx="2" fill="rgba(255,255,255,0.05)"/>
+          <rect x="65" y="45" width="70" height="5" rx="1" fill="rgba(255,255,255,0.12)"/>
+          <rect x="65" y="55" width="70" height="90" rx="1" fill="rgba(255,255,255,0.04)"/>
+          <circle cx="100" cy="195" r="30" fill="rgba(255,255,255,0.05)"/>
+        </svg>
+        <div class="product-wishlist">♡</div>
+        <div class="product-actions">Add to Bag</div>
+      </div>
+      <p class="product-category">Tailoring</p>
+      <h3 class="product-name">Silk Blazer — Noir</h3>
+      <div class="product-pricing">
+        <span class="product-price">$890</span>
+        <span class="product-original">$1,100</span>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <div class="product-image">
+        <div class="product-img-bg prod-img-3" style="position:absolute;inset:0;"></div>
+        <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 200 266" fill="none">
+          <ellipse cx="100" cy="90" rx="45" ry="55" fill="rgba(255,255,255,0.08)"/>
+          <rect x="70" y="140" width="60" height="90" rx="1" fill="rgba(255,255,255,0.06)"/>
+          <rect x="80" y="150" width="40" height="3" rx="1" fill="rgba(255,255,255,0.15)"/>
+        </svg>
+        <span class="product-badge">Sale</span>
+        <div class="product-wishlist">♡</div>
+        <div class="product-actions">Add to Bag</div>
+      </div>
+      <p class="product-category">Dresses</p>
+      <h3 class="product-name">Ivory Midi Dress</h3>
+      <div class="product-pricing">
+        <span class="product-price">$620</span>
+        <span class="product-original">$780</span>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card">
+      <div class="product-image">
+        <div class="product-img-bg prod-img-4" style="position:absolute;inset:0;"></div>
+        <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 200 266" fill="none">
+          <rect x="50" y="80" width="100" height="70" rx="4" fill="rgba(255,255,255,0.07)"/>
+          <rect x="60" y="90" width="80" height="3" rx="1" fill="rgba(255,255,255,0.15)"/>
+          <rect x="65" y="98" width="70" height="40" rx="1" fill="rgba(255,255,255,0.04)"/>
+          <rect x="70" y="155" width="60" height="8" rx="2" fill="rgba(184,150,110,0.3)"/>
+        </svg>
+        <span class="product-badge new">New</span>
+        <div class="product-wishlist">♡</div>
+        <div class="product-actions">Add to Bag</div>
+      </div>
+      <p class="product-category">Accessories</p>
+      <h3 class="product-name">Leather Tote — Dusk</h3>
+      <div class="product-pricing">
+        <span class="product-price">$1,560</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust">
+  <div class="trust-grid">
+    <div class="trust-item">
+      <span class="trust-icon">✦</span>
+      <p class="trust-title">Free Shipping</p>
+      <p class="trust-desc">Complimentary worldwide delivery on all orders above $300</p>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">◇</span>
+      <p class="trust-title">Authenticity</p>
+      <p class="trust-desc">Every piece is certified and crafted from premium materials</p>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">↺</span>
+      <p class="trust-title">Easy Returns</p>
+      <p class="trust-desc">30-day hassle-free returns with full refund guarantee</p>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">⌀</span>
+      <p class="trust-title">Concierge</p>
+      <p class="trust-desc">Personal styling consultation available 7 days a week</p>
+    </div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="section-header">
+    <span class="section-tag">Stay Connected</span>
+    <h2 class="section-title">Join the <em>Inner Circle</em></h2>
+    <p style="font-size:13px;color:var(--text-muted);margin-top:12px;font-weight:300;">Be the first to discover new arrivals, exclusive events &amp; private sales.</p>
+  </div>
+  <div class="newsletter-form">
+    <input type="email" placeholder="Your email address" />
+    <button type="button">Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo-footer">Shopify</span>
+      <p>Luxury fashion for the modern age. Timeless pieces, enduring craftsmanship — built for those who appreciate the finest things.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Women</a></li>
+        <li><a href="#">Men</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Shopify. All rights reserved.</p>
+    <div class="payment-icons">
+      <span class="pay-icon">VISA</span>
+      <span class="pay-icon">MC</span>
+      <span class="pay-icon">AMEX</span>
+      <span class="pay-icon">PayPal</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
